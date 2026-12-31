@@ -1,105 +1,161 @@
-.navbar-toggler {
-    appearance: none;
-    cursor: pointer;
-    width: 3.5rem;
-    height: 2.5rem;
-    color: white;
-    position: absolute;
-    top: 0.5rem;
-    right: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") no-repeat center/1.75rem rgba(255, 255, 255, 0.1);
+/* Main sidebar */
+.nav-panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+
+    padding: 22px 0 0;
+
+    background-color: #F5F5FA;
+    border-right: 1px solid #E4E5E2;
+
+    box-sizing: border-box;
 }
 
-.navbar-toggler:checked {
-    background-color: rgba(255, 255, 255, 0.5);
-}
-
-.top-row {
-    min-height: 3.5rem;
-    background-color: rgba(0,0,0,0.4);
-}
-
-.navbar-brand {
-    font-size: 1.1rem;
-}
-
-.bi {
+/* Brand */
+.nav-brand {
     display: inline-block;
-    position: relative;
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-right: 0.75rem;
-    top: -1px;
-    background-size: cover;
+
+    padding: 0 22px;
+    margin-bottom: 34px;
+
+    font-family: 'Modak', cursive;
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1;
+    letter-spacing: .25px;
+
+    color: #0033CC;
+    text-decoration: none;
 }
 
-.bi-house-door-fill-nav-menu {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-house-door-fill' viewBox='0 0 16 16'%3E%3Cpath d='M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5Z'/%3E%3C/svg%3E");
+.nav-brand:hover {
+    color: #002699;
 }
 
-.bi-plus-square-fill-nav-menu {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-plus-square-fill' viewBox='0 0 16 16'%3E%3Cpath d='M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm6.5 4.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3a.5.5 0 0 1 1 0z'/%3E%3C/svg%3E");
+/* Navigation container */
+.nav-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+    flex: 1;
+
+    min-height: 0;
+    overflow-y: auto;
+
+    margin-top: 42px;
 }
 
-.bi-list-nested-nav-menu {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-list-nested' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.5 11.5A.5.5 0 0 1 5 11h10a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 1 3h10a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5z'/%3E%3C/svg%3E");
+/* Navigation links */
+.nav-list ::deep .nav-item {
+    display: flex;
+    align-items: center;
+
+    width: calc(100% - 16px);
+    min-height: 42px;
+
+    margin: 0 8px;
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    gap: 10px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 13.5px;
+    line-height: 1.3;
+
+    color: #3A3A3A;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background-color .15s ease,
+                color .15s ease,
+                border-color .15s ease;
 }
 
-.nav-item {
-    font-size: 0.9rem;
-    padding-bottom: 0.5rem;
+/* Navigation hover */
+.nav-list ::deep .nav-item:hover {
+    background-color: #F0F3FB;
+    border: 1px solid #C7DBFF;
+    color: #0033CC;
 }
 
-    .nav-item:first-of-type {
-        padding-top: 1rem;
-    }
-
-    .nav-item:last-of-type {
-        padding-bottom: 1rem;
-    }
-
-    .nav-item ::deep .nav-link {
-        color: #d7d7d7;
-        background: none;
-        border: none;
-        border-radius: 4px;
-        height: 3rem;
-        display: flex;
-        align-items: center;
-        line-height: 3rem;
-        width: 100%;
-    }
-
-.nav-item ::deep a.active {
-    background-color: rgba(255,255,255,0.37);
-    color: white;
+/* Active navigation item */
+.nav-list ::deep .nav-item.active {
+    background-color: #E7EDFF;
+    border: 1px solid #C7DBFF;
+    color: #0033CC;
+    font-weight: 500;
 }
 
-.nav-item ::deep .nav-link:hover {
-    background-color: rgba(255,255,255,0.1);
-    color: white;
-}
-
-.nav-scrollable {
-    display: none;
-}
-
-.navbar-toggler:checked ~ .nav-scrollable {
+/* Navigation icons */
+.nav-icon {
     display: block;
+
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+    object-fit: contain;
+
+    transition: filter .15s ease;
 }
 
-@media (min-width: 641px) {
-    .navbar-toggler {
-        display: none;
-    }
+/* Blue icons on hover and active */
+.nav-list ::deep .nav-item:hover .nav-icon,
+.nav-list ::deep .nav-item.active .nav-icon {
+    filter: brightness(0) saturate(100%) invert(16%) sepia(100%)
+        saturate(4000%) hue-rotate(220deg) brightness(85%);
+}
 
-    .nav-scrollable {
-        /* Never collapse the sidebar for wide screens */
-        display: block;
+/* Logout section */
+::deep .nav-logout {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
 
-        /* Allow sidebar to scroll for tall menus */
-        height: calc(100vh - 3.5rem);
-        overflow-y: auto;
-    }
+    width: 100%;
+    height: 57px;
+    min-height: 57px;
+
+    margin-top: auto;
+    padding: 8px 8px 8px 24px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #E4E5E2;
+
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+
+    color: #4A4A4A;
+    text-decoration: none;
+}
+
+/* Logout icon */
+::deep .nav-logout .nav-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+
+    filter: brightness(0) saturate(100%) invert(16%) sepia(100%)
+        saturate(4000%) hue-rotate(220deg) brightness(85%);
+}
+
+/* Logout hover */
+::deep .nav-logout:hover {
+    color: #0033CC;
+    background-color: transparent;
+    border-top: 1px solid #E4E5E2;
 }

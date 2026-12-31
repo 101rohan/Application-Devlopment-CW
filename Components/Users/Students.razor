@@ -1,0 +1,154 @@
+@page "/students"
+
+<PageTitle>Student Management</PageTitle>
+
+<div class="students-page">
+    <header class="students-header">
+        <div>
+            <h1 class="students-title">Student Management</h1>
+            <p class="students-subtitle">Add, update, deactivate, and maintain complete student records</p>
+        </div>
+        <button type="button" class="add-student-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add New Students</span>
+        </button>
+    </header>
+
+    <div class="students-content">
+        <section class="students-list-card">
+            <div class="students-toolbar">
+                <div class="students-search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="16.5" y1="16.5" x2="21" y2="21" />
+                    </svg>
+                    <input type="search" placeholder="Search student by name, or student ID..." aria-label="Search student by name or student ID" />
+                </div>
+
+                <div class="students-filters">
+                    <label class="filter">
+                        <span>Semester:</span>
+                        <select aria-label="Semester">
+                            <option>Semester 3</option>
+                            <option>Semester 1</option>
+                            <option>Semester 2</option>
+                        </select>
+                    </label>
+                    <label class="filter">
+                        <span>Subject:</span>
+                        <select aria-label="Subject">
+                            <option>Databases</option>
+                            <option>Algorithms</option>
+                            <option>Networks</option>
+                        </select>
+                    </label>
+                    <label class="filter">
+                        <span>Grade:</span>
+                        <select aria-label="Grade">
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                        </select>
+                    </label>
+                    <label class="filter">
+                        <span>Status:</span>
+                        <select aria-label="Status">
+                            <option>Pass</option>
+                            <option>Fail</option>
+                        </select>
+                    </label>
+                    <label class="filter">
+                        <span>Percentage Range:</span>
+                        <select aria-label="Percentage Range">
+                            <option>10 - 20%</option>
+                            <option>0 - 10%</option>
+                            <option>20 - 50%</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div class="students-table-wrap">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th class="col-sn">Sn</th>
+                            <th>Student Name</th>
+                            <th>Student ID</th>
+                            <th>Faculty &amp; Semester</th>
+                            <th>Status</th>
+                            <th class="col-action">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var student in _students)
+                        {
+                            <tr>
+                                <td class="col-sn">@student.Sn.</td>
+                                <td><a href="#" class="student-name">@student.Name</a></td>
+                                <td>@student.Id</td>
+                                <td>@student.Faculty</td>
+                                <td><span class="student-status">Active</span></td>
+                                <td class="col-action">
+                                    <button type="button" class="action-menu-btn" aria-label="Actions for @student.Name">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <circle cx="12" cy="5" r="1.8" />
+                                            <circle cx="12" cy="12" r="1.8" />
+                                            <circle cx="12" cy="19" r="1.8" />
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="students-table-footer">
+                <span class="total-data">Total 7 data</span>
+                <div class="pagination">
+                    <button type="button" class="page-btn page-nav" disabled>← Previous</button>
+                    <button type="button" class="page-btn active">1</button>
+                    <button type="button" class="page-btn">2</button>
+                    <button type="button" class="page-btn">3</button>
+                    <span class="page-ellipsis">...</span>
+                    <button type="button" class="page-btn">10</button>
+                    <button type="button" class="page-btn page-nav">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <aside class="student-profile-card">
+            <div class="profile-empty">
+                <span class="profile-empty-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+                </span>
+                <h2 class="profile-empty-title">Student Profile</h2>
+                <p class="profile-empty-text">No Student Records Here!!!!</p>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="students-footer">
+        © 2018 - 2026 All Rights Reserved. Crafted by <a href="https://studens.com" target="_blank" rel="noopener">Studens</a>
+    </footer>
+</div>
+
+@code {
+    private sealed record Student(string Sn, string Name, string Id, string Faculty);
+
+    private readonly Student[] _students =
+    {
+        new("01", "Rohan Shrestha", "ST-2026-001", "BSc (Hons) Computing – Sem 3"),
+        new("01", "Aple Basnet", "ST-2026-001", "BSc (Hons) Computing – Sem 3"),
+        new("01", "Prasun Shrestha", "ST-2026-001", "BSc (Hons) Computing – Sem 3"),
+        new("01", "Umang Shrestha", "ST-2026-001", "BSc (Hons) Computing – Sem 3"),
+        new("01", "Pramish Shrestha", "ST-2026-001", "BSc (Hons) Computing – Sem 3"),
+    };
+}

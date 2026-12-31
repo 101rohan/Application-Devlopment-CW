@@ -1,29 +1,49 @@
-﻿<script type="module" src="Components/Layout/NavMenu.razor.js"></script>
+﻿<div class="nav-panel">
 
-<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">APCW</a>
-    </div>
-</div>
+    <!-- Brand -->
+    <a class="nav-brand" href="students">
+        STUDENS
+    </a>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+    <!-- Navigation -->
+    <nav class="nav-list" aria-label="Main navigation">
 
-<div id="nav-scrollable" class="nav-scrollable">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
+        <NavLink class="nav-item" href="dashboard" Match="NavLinkMatch.All">
+            <img class="nav-icon" src="images/icons/dashboard.png" alt="" />
+            <span>Dashboard</span>
+        </NavLink>
+
+        <NavLink class="nav-item" href="students">
+            <img class="nav-icon" src="images/icons/students.png" alt="" />
+            <span>Students</span>
+        </NavLink>
+
+        <NavLink class="nav-item" href="subjects">
+            <img class="nav-icon" src="images/icons/subjects.png" alt="" />
+            <span>Subjects & Assessments</span>
+        </NavLink>
+
+        <NavLink class="nav-item" href="marks">
+            <img class="nav-icon" src="images/icons/marks.png" alt="" />
+            <span>Marks & Grades</span>
+        </NavLink>
+
+        <NavLink class="nav-item" href="academic-records">
+            <img class="nav-icon" src="images/icons/academic-records.png" alt="" />
+            <span>Academic Records</span>
+        </NavLink>
+
+        <NavLink class="nav-item" href="performance">
+            <img class="nav-icon" src="images/icons/performance.png" alt="" />
+            <span>Performance & Reports</span>
+        </NavLink>
+
     </nav>
+
+    <!-- Logout -->
+    <NavLink class="nav-logout" href="login">
+        <span>Logout</span>
+        <img class="nav-icon" src="images/icons/logout.png" alt="" />
+    </NavLink>
+
 </div>
