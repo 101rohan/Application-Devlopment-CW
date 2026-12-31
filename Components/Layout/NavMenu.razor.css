@@ -1,4 +1,3 @@
-/* Main sidebar */
 .nav-panel {
     display: flex;
     flex-direction: column;
@@ -15,12 +14,11 @@
     box-sizing: border-box;
 }
 
-/* Brand */
 .nav-brand {
     display: inline-block;
 
-    padding: 0 22px;
-    margin-bottom: 34px;
+    padding: 22px;
+    margin-bottom: 12px;
 
     font-family: 'Modak', cursive;
     font-weight: 400;
@@ -36,7 +34,7 @@
     color: #002699;
 }
 
-/* Navigation container */
+
 .nav-list {
     display: flex;
     flex-direction: column;
@@ -47,10 +45,9 @@
     min-height: 0;
     overflow-y: auto;
 
-    margin-top: 42px;
+
 }
 
-/* Navigation links */
 .nav-list ::deep .nav-item {
     display: flex;
     align-items: center;
@@ -82,14 +79,13 @@
                 border-color .15s ease;
 }
 
-/* Navigation hover */
+
 .nav-list ::deep .nav-item:hover {
     background-color: #F0F3FB;
     border: 1px solid #C7DBFF;
     color: #0033CC;
 }
 
-/* Active navigation item */
 .nav-list ::deep .nav-item.active {
     background-color: #E7EDFF;
     border: 1px solid #C7DBFF;
@@ -97,7 +93,7 @@
     font-weight: 500;
 }
 
-/* Navigation icons */
+
 .nav-icon {
     display: block;
 
@@ -110,14 +106,14 @@
     transition: filter .15s ease;
 }
 
-/* Blue icons on hover and active */
+
 .nav-list ::deep .nav-item:hover .nav-icon,
 .nav-list ::deep .nav-item.active .nav-icon {
     filter: brightness(0) saturate(100%) invert(16%) sepia(100%)
         saturate(4000%) hue-rotate(220deg) brightness(85%);
 }
 
-/* Logout section */
+
 ::deep .nav-logout {
     display: flex !important;
     align-items: center;
@@ -142,7 +138,6 @@
     text-decoration: none;
 }
 
-/* Logout icon */
 ::deep .nav-logout .nav-icon {
     width: 40px;
     height: 40px;
@@ -153,7 +148,7 @@
         saturate(4000%) hue-rotate(220deg) brightness(85%);
 }
 
-/* Logout hover */
+
 ::deep .nav-logout:hover {
     color: #0033CC;
     background-color: transparent;

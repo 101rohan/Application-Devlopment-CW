@@ -6,13 +6,9 @@
     <header class="students-header">
         <div>
             <h1 class="students-title">Student Management</h1>
-            <p class="students-subtitle">Add, update, deactivate, and maintain complete student records</p>
         </div>
         <button type="button" class="add-student-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
+            <img class="nav-icon" src="images/icons/add.png" alt="" />
             <span>Add New Students</span>
         </button>
     </header>
@@ -21,10 +17,7 @@
         <section class="students-list-card">
             <div class="students-toolbar">
                 <div class="students-search">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7" />
-                        <line x1="16.5" y1="16.5" x2="21" y2="21" />
-                    </svg>
+                    <img class="nav-icon" src="images/icons/search.png" alt="" />
                     <input type="search" placeholder="Search student by name, or student ID..." aria-label="Search student by name or student ID" />
                 </div>
 
@@ -60,14 +53,14 @@
                             <option>Fail</option>
                         </select>
                     </label>
-                    <label class="filter">
+                    @* <label class="filter">
                         <span>Percentage Range:</span>
                         <select aria-label="Percentage Range">
                             <option>10 - 20%</option>
                             <option>0 - 10%</option>
                             <option>20 - 50%</option>
                         </select>
-                    </label>
+                    </label> *@
                 </div>
             </div>
 
@@ -94,11 +87,7 @@
                                 <td><span class="student-status">Active</span></td>
                                 <td class="col-action">
                                     <button type="button" class="action-menu-btn" aria-label="Actions for @student.Name">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                            <circle cx="12" cy="5" r="1.8" />
-                                            <circle cx="12" cy="12" r="1.8" />
-                                            <circle cx="12" cy="19" r="1.8" />
-                                        </svg>
+                                        <img class="nav-icon" src="images/icons/dot.png" alt="" />
                                     </button>
                                 </td>
                             </tr>
@@ -110,25 +99,23 @@
             <div class="students-table-footer">
                 <span class="total-data">Total 7 data</span>
                 <div class="pagination">
-                    <button type="button" class="page-btn page-nav" disabled>← Previous</button>
+                    <button type="button" class="page-btn page-nav" disabled>
+                        <img class="nav-icon" src="images/icons/Larrow.png" alt="" />
+                        Previous
+                    </button>
                     <button type="button" class="page-btn active">1</button>
                     <button type="button" class="page-btn">2</button>
                     <button type="button" class="page-btn">3</button>
                     <span class="page-ellipsis">...</span>
                     <button type="button" class="page-btn">10</button>
-                    <button type="button" class="page-btn page-nav">Next →</button>
+                    <button type="button" class="page-btn page-nav">Next 
+                        <img class="nav-icon" src="images/icons/Rarrow.png" alt="" /></button>
                 </div>
             </div>
         </section>
 
         <aside class="student-profile-card">
             <div class="profile-empty">
-                <span class="profile-empty-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9" />
-                        <path d="M12 7v5l3 2" />
-                    </svg>
-                </span>
                 <h2 class="profile-empty-title">Student Profile</h2>
                 <p class="profile-empty-text">No Student Records Here!!!!</p>
             </div>
