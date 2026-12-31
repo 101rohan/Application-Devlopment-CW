@@ -1,0 +1,194 @@
+@page "/register"
+@layout AuthLayout
+@using System.ComponentModel.DataAnnotations
+
+<div class="auth-page">
+    <aside class="auth-brand-panel" aria-label="Studens branding">
+        <div class="auth-brand-overlay" aria-hidden="true">
+            <img src="images/cover-pattern.png" alt="" class="auth-brand-pattern" />
+        </div>
+        <span class="auth-brand-logo">STUDENS</span>
+    </aside>
+
+    <main class="auth-form-panel">
+        <img src="images/cover-pattern.png" alt="" class="auth-form-bg-pattern" aria-hidden="true" />
+
+        <div class="auth-form-container">
+            <div class="auth-form-content">
+                <header class="auth-header">
+                    <h1 class="auth-title">Create Your Account</h1>
+                    <p class="auth-subtitle">Enter your information to Register</p>
+                </header>
+
+                <div class="auth-actions">
+                    <button type="button" class="auth-google-btn">
+                        <img src="images/google-icon.svg" alt="" width="20" height="20" class="auth-google-icon" />
+                        <span>Continue with Google</span>
+                    </button>
+
+                    <div class="auth-divider" role="separator" aria-label="or">
+                        <span class="auth-divider-line"></span>
+                        <span class="auth-divider-text">or</span>
+                        <span class="auth-divider-line"></span>
+                    </div>
+
+                    <EditForm Model="@_model" OnValidSubmit="HandleSubmit" class="auth-form" FormName="register">
+                        <DataAnnotationsValidator />
+
+                        <div class="auth-fields">
+                            <div class="auth-field">
+                                <label for="register-name" class="auth-label">Full Name</label>
+                                <InputText id="register-name"
+                                           class="auth-input"
+                                           autocomplete="name"
+                                           @bind-Value="_model.FullName" />
+                                <ValidationMessage For="@(() => _model.FullName)" class="auth-validation" />
+                            </div>
+
+                            <div class="auth-field">
+                                <label for="register-email" class="auth-label">Email Address</label>
+                                <InputText id="register-email"
+                                           type="email"
+                                           class="auth-input"
+                                           autocomplete="email"
+                                           @bind-Value="_model.Email" />
+                                <ValidationMessage For="@(() => _model.Email)" class="auth-validation" />
+                            </div>
+
+                            <div class="auth-field">
+                                <label for="register-password" class="auth-label">Password / Pin</label>
+                                <div class="auth-password-wrapper">
+                                    <InputText id="register-password"
+                                               type="@(_showPassword ? "text" : "password")"
+                                               class="auth-input auth-input-password"
+                                               autocomplete="new-password"
+                                               @bind-Value="_model.Password" />
+                                    <button type="button"
+                                            class="auth-password-toggle"
+                                            aria-label="@(_showPassword ? "Hide password" : "Show password")"
+                                            aria-pressed="@_showPassword"
+                                            @onclick="TogglePasswordVisibility">
+                                        @if (_showPassword)
+                                        {
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                                                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                                                <line x1="1" y1="1" x2="23" y2="23" />
+                                            </svg>
+                                        }
+                                        else
+                                        {
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                                <circle cx="12" cy="12" r="3" />
+                                            </svg>
+                                        }
+                                    </button>
+                                </div>
+                                <ValidationMessage For="@(() => _model.Password)" class="auth-validation" />
+                            </div>
+
+                            <div class="auth-field">
+                                <label for="register-confirm-password" class="auth-label">Confirm Password / Pin</label>
+                                <div class="auth-password-wrapper">
+                                    <InputText id="register-confirm-password"
+                                               type="@(_showConfirmPassword ? "text" : "password")"
+                                               class="auth-input auth-input-password"
+                                               autocomplete="new-password"
+                                               @bind-Value="_model.ConfirmPassword" />
+                                    <button type="button"
+                                            class="auth-password-toggle"
+                                            aria-label="@(_showConfirmPassword ? "Hide password" : "Show password")"
+                                            aria-pressed="@_showConfirmPassword"
+                                            @onclick="ToggleConfirmPasswordVisibility">
+                                        @if (_showConfirmPassword)
+                                        {
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                                                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                                                <line x1="1" y1="1" x2="23" y2="23" />
+                                            </svg>
+                                        }
+                                        else
+                                        {
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                                <circle cx="12" cy="12" r="3" />
+                                            </svg>
+                                        }
+                                    </button>
+                                </div>
+                                <ValidationMessage For="@(() => _model.ConfirmPassword)" class="auth-validation" />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="auth-submit-btn">Submit</button>
+                    </EditForm>
+                </div>
+            </div>
+
+            <p class="auth-footer">
+                <span class="auth-footer-text">Already Have an Account?</span>
+                <a href="/login" class="auth-register-link">Login Now</a>
+            </p>
+
+            @if (!string.IsNullOrWhiteSpace(_statusMessage))
+            {
+                <div class="auth-status" role="status" aria-live="polite">
+                    @_statusMessage
+                </div>
+            }
+        </div>
+    </main>
+</div>
+
+@code {
+    private readonly RegisterModel _model = new();
+    private bool _showPassword;
+    private bool _showConfirmPassword;
+    private string? _statusMessage;
+
+    private void TogglePasswordVisibility()
+    {
+        _showPassword = !_showPassword;
+    }
+
+    private void ToggleConfirmPasswordVisibility()
+    {
+        _showConfirmPassword = !_showConfirmPassword;
+    }
+
+    private void HandleSubmit()
+    {
+        _statusMessage = $"Registration submitted for {_model.Email} (authentication service not wired yet).";
+    }
+
+    private sealed class RegisterModel : IValidatableObject
+    {
+        [Required(ErrorMessage = "Full name is required.")]
+        public string FullName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Email address is required.")]
+        [EmailAddress(ErrorMessage = "Enter a valid email address.")]
+        public string Email { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Password or PIN is required.")]
+        [MinLength(4, ErrorMessage = "Password or PIN must be at least 4 characters.")]
+        public string Password { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please confirm your password or PIN.")]
+        public string ConfirmPassword { get; set; } = string.Empty;
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if (!string.IsNullOrEmpty(Password) && Password != ConfirmPassword)
+            {
+                yield return new ValidationResult(
+                    "Passwords or PINs do not match.",
+                    new[] { nameof(ConfirmPassword) });
+            }
+        }
+    }
+}
