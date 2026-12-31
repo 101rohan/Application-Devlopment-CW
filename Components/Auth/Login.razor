@@ -1,3 +1,4 @@
+@page "/"
 @page "/login"
 @layout AuthLayout
 @using System.ComponentModel.DataAnnotations
@@ -21,7 +22,7 @@
                 </header>
 
                 <div class="auth-actions">
-                    <button type="button" class="auth-google-btn" @onclick="HandleGoogleLogin">
+                    <button type="button" class="auth-google-btn">
                         <img src="images/google-icon.svg" alt="" width="20" height="20" class="auth-google-icon" />
                         <span>Continue with Google</span>
                     </button>
@@ -118,11 +119,6 @@
     private void HandleSubmit()
     {
         _statusMessage = $"Login submitted for {_model.Email} (authentication service not wired yet).";
-    }
-
-    private void HandleGoogleLogin()
-    {
-        _statusMessage = "Continue with Google clicked (OAuth integration not wired yet).";
     }
 
     private sealed class LoginModel
